@@ -27,7 +27,7 @@ export type SeoEntry = {
   image: string;
 };
 
-const heroImage = "/images/architecture-hero.jpg";
+const heroImage = "/images/projects/luca-beach-club-sichon/cover.webp";
 const baseUrl = siteConfig.url.replace(/\/$/, "");
 
 export const architectureKeywords = [
@@ -65,8 +65,8 @@ export const seoPagesByLanguage: Record<Language, SeoEntry[]> = {
       path: "/projects",
       title: "Projects | Aramphabot Studio Architecture and Interior Portfolio",
       description:
-        "Explore Aramphabot Studio project templates for boutique hotel design, pool villa design in Thailand, cafe design in Bangkok, restaurant design, and commercial interiors.",
-      image: "/images/hospitality.jpg",
+        "Explore architecture, interiors and residential concepts by Aramphabot Studio, from the Sichon coast to Rayong and Bangkok.",
+      image: heroImage,
     },
     {
       id: "services",
@@ -123,8 +123,8 @@ export const seoPagesByLanguage: Record<Language, SeoEntry[]> = {
       path: "/projects",
       title: "ผลงาน | Aramphabot Studio Architecture and Interior Portfolio",
       description:
-        "สำรวจโครงสร้างผลงานตัวอย่างของ Aramphabot Studio สำหรับงานบูติกโฮเทล พูลวิลล่า คาเฟ่ ร้านอาหาร และพื้นที่พาณิชย์",
-      image: "/images/hospitality.jpg",
+        "ชมผลงานสถาปัตยกรรม ออกแบบภายใน และแนวคิดบ้านพักอาศัยของ Aramphabot Studio ที่สิชล ระยอง และกรุงเทพฯ",
+      image: heroImage,
     },
     {
       id: "services",
@@ -214,7 +214,7 @@ export function getProjectSeo(project: Project, language: Language = defaultLang
       id: "projects",
       path: getProjectPath(project),
       title: `${localizedProject.title} | ผลงาน Aramphabot Studio`,
-      description: `${localizedProject.title} เป็นโครงสร้างหน้าโครงการของ Aramphabot Studio สำหรับ ${localizedProject.location} โดยวางแนวคิดจาก${localizedProject.concept}`,
+      description: localizedProject.shortDescription,
       image: project.coverImage.src || heroImage,
     };
   }
@@ -223,7 +223,7 @@ export function getProjectSeo(project: Project, language: Language = defaultLang
     id: "projects",
     path: getProjectPath(project),
     title: `${localizedProject.title} | Aramphabot Studio Project`,
-    description: `${localizedProject.title} is an Aramphabot Studio ${localizedProject.type.toLowerCase()} project template for ${localizedProject.location}, shaped around ${localizedProject.concept.toLowerCase()}`,
+    description: localizedProject.shortDescription,
     image: project.coverImage.src || heroImage,
   };
 }

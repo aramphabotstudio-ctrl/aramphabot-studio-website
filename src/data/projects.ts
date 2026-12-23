@@ -3,10 +3,10 @@ import type { ImageAsset, Project, ProjectCategory, ProjectImageCategory } from 
 /*
   Aramphabot Studio project data
   --------------------------------
-  This is the only file the studio owner needs to edit for project content.
+  This is the project catalogue. Add Thai translations in i18n.ts under the same slug.
 
   How to add a project:
-  1. Copy one full object inside the projects array.
+  1. Copy one full object inside the portfolio array.
   2. Paste it below the existing projects.
   3. Change the slug, title, location, year, status, type, scope, area, and text.
   4. Add real images to public/images/projects/project-slug/.
@@ -14,6 +14,10 @@ import type { ImageAsset, Project, ProjectCategory, ProjectImageCategory } from 
      /images/projects/project-slug/cover.jpg
      /images/projects/project-slug/01.jpg
   6. Keep placeholder: true until all project information and imagery are verified.
+
+  7. Set discipline to "architecture", "interior" or "concept" for the main menu.
+     Optional previewIndex picks a gallery photo instead of the cover (0 = first).
+     Use previewCrop for presentations with text around the image.
 
   Storytelling fields:
   - brandPromise: one sentence about what the project should help the owner communicate.
@@ -23,7 +27,7 @@ import type { ImageAsset, Project, ProjectCategory, ProjectImageCategory } from 
   - materialLogic: why the material palette fits atmosphere, budget, maintenance, and context.
   - businessLogic: how design supports positioning, operations, perceived value, or repeat memory.
   - photoCredit: optional photography credit, for example "Photography: Studio name".
-  - galleryImages category: use "Completed", "Before", "Diagram", or "Plan" so the
+  - galleryImages category: use "Completed", "Concept", "Before", "Diagram", or "Plan" so the
     project detail page can automatically group the images for visitors.
 
   How to remove a project:
@@ -50,9 +54,11 @@ export const projectImageFallback = image(
   "Warm architectural placeholder for Aramphabot Studio architecture and interior design work"
 );
 
-export const projects: Project[] = [
+const portfolio: Project[] = [
   {
     slug: "luca-beach-club-sichon",
+    discipline: "architecture",
+    previewIndex: 2,
     title: "Luca Beach Club Sichon",
     location: "Sichon, Nakhon Si Thammarat, Thailand",
     year: "To be confirmed",
@@ -143,6 +149,8 @@ export const projects: Project[] = [
   },
   {
     slug: "soulciety-coffee-rayong",
+    discipline: "interior",
+    previewIndex: 15,
     title: "Soulciety Coffee Rayong",
     location: "Soi Nakhon Rayong 19, Rayong, Thailand",
     year: "To be confirmed",
@@ -257,33 +265,37 @@ export const projects: Project[] = [
   },
   {
     slug: "suk-sabai-home",
+    discipline: "concept",
+    previewIndex: 0,
+    previewCrop: true,
     title: "Suk Sabai Home",
     location: "Bangkok, Thailand",
     year: "2025",
     status: "Concept",
     type: "Residential",
-    scope: "Architecture and interior schematic design",
-    area: "Site W12 x L14 m.",
+    scope: "Architecture and interior schematic design proposal",
+    area: "Site W12 x L14 m.; living room 7.9 x 3.3 m.; kid home work area 3.3 x 3.8 m.; bathroom 4.0 x 2.8 m.",
     shortDescription:
-      "An unbuilt private courtyard residence concept shaped by height, natural light, soft materiality, family routines, and quiet everyday restoration.",
+      "A contemporary residential concept where stillness becomes the heart of living, shaped by courtyard light, quiet walls, soft materiality, and everyday rituals.",
     concept:
-      "A narrow domestic volume transformed into a calm family retreat through height, rhythm, filtered daylight, and a private courtyard threshold.",
+      "A home where stillness becomes the heart of living.",
     overview:
-      "Suk Sabai Home is a concept-stage architecture and interior study for a private courtyard residence. The design package frames a compact 12-by-14-metre site as a sequence of arrival, garden pause, lofty living, family study, bedroom retreat, and bathroom ritual, using quiet luxury as a discipline of proportion and restraint rather than decoration.",
+      "Suk Sabai Home is a concept-stage contemporary residential project shaped by the idea of Calm Courtyard Minimal. The approach begins not merely with form, but with the rhythm of daily life, gently drawing occupants away from the noise of the outside world and into a quieter, more grounded state of being.",
     siteContext:
-      "The source plan identifies a compact site with a 12-metre frontage and 14-metre depth, connected to the main house. The planning study includes foyer, shoes storage, terrace, private garden, living room, pantry, kid home work area, bedroom foyer, walk-in closet, bathroom, and master bathroom zones.",
+      "The source plan identifies a compact site with a 12-metre frontage and 14-metre depth, connected to the main house. The planning study organizes foyer, shoes storage, terrace, private garden, living room, pantry, kid home work area, bedroom foyer, walk-in closet, bathroom, and master bathroom zones as one clear domestic sequence.",
     spatialSequence:
-      "The experience begins at a softened exterior wall and courtyard tree, moves through a gentle threshold from outside to inside, releases into a lofty living room, then narrows into quieter domestic rooms where study, rest, bathing, storage, and daily rituals are held in warm light.",
+      "The experience begins at a softened exterior wall and courtyard tree, moves through a gentle threshold from outside to inside, releases into a lofty living room connected to the courtyard, then narrows into quieter domestic rooms where study, rest, bathing, storage, and daily rituals are held in warm light.",
     brandPromise:
       "A private home that should be remembered for calm living, natural light, family comfort, and a sense of soft everyday luxury.",
     spatialMetaphor:
-      "A quiet courtyard vessel where light, height, and warm material surfaces turn ordinary routines into small rituals of rest.",
+      "A calm courtyard vessel where light, shadow, quiet walls, and warm material surfaces turn ordinary routines into small rituals of rest.",
     experienceSequence: [
       "Approach along a restrained private facade",
       "Threshold through the courtyard tree and warm exterior light",
+      "Arrival into the foyer, shoes storage, terrace, and private garden pause",
       "Release into the lofty living room and pantry edge",
       "Pause at the kid home work area and family window seat",
-      "Retreat into the master bedroom and bathing sequence",
+      "Retreat through the bedroom foyer, walk-in closet, bathroom, and master bathroom sequence",
       "Afterglow through stillness, soft tones, and a remembered sense of domestic calm",
     ],
     memoryMoments: [
@@ -296,24 +308,28 @@ export const projects: Project[] = [
     businessLogic:
       "Although this is a private residential concept, the design demonstrates how Aramphabot Studio can turn compact land, family routines, storage needs, and everyday comfort into a high-perception living environment with strong presentation value before construction.",
     designNarrative: [
-      "The project begins with a tight domestic footprint rather than a large site. Instead of treating compactness as a limitation, the concept uses vertical volume, framed openings, built-in storage, and a courtyard tree to make the house feel composed, generous, and emotionally clear.",
-      "The living room is developed as the main spatial memory: a tall room with soft daylight, a long sofa, low stone table, warm shelving, pantry backdrop, and a curved upper volume that gives the narrow plan a sense of height and quiet release.",
-      "Private rooms continue the same restraint. The kid home work area turns storage, desk, window seat, and natural light into a calm study corner, while the master bedroom and bathroom use soft tones, rounded details, pendant glow, and stone-like surfaces to create rest without spectacle.",
+      "At the heart of the project is a central courtyard, conceived as more than a garden or an open void. It becomes an emotional threshold, a place for the eye to rest, a source of natural light, and a breathing space for the home throughout the day.",
+      "The architectural language is defined by calm monolithic volumes and precisely controlled openings. Curved surfaces and solid walls are not used as decorative gestures, but as spatial tools that filter views, soften light, and slow the movement from the exterior world into the interior realm.",
+      "The plan works as a gentle sequence from public to private: arrival, shoes storage, terrace, garden, living, pantry, study, retreat, dressing, and bathing. Each room is compact in footprint but carefully proportioned so that circulation, storage, daylight, and furniture placement feel intentional.",
+      "Inside, the main living areas are naturally connected to the courtyard, creating a subtle relationship between people, light, greenery, and silence. The living room, children's study area, and private spaces are arranged to support daily life as a place to pause, recover, and return to oneself.",
     ],
     keyDesignMoves: [
       "Private courtyard arrival with a single tree as the threshold marker",
+      "Calm Courtyard Minimal concept organized around stillness, light, and daily rhythm",
+      "Monolithic volumes and controlled openings that filter views and soften daylight",
+      "Clear domestic zoning from foyer and storage to living, study, bedroom, and bathing",
       "Lofty living room volume to expand a narrow footprint",
       "Integrated storage for shoes, books, toys, wardrobe, and family routines",
       "Soft material continuity between living, study, bedroom, and bathroom",
       "Warm concealed lighting and natural daylight used as the primary atmosphere",
-      "Editorial concept presentation that clarifies mood before construction",
+      "Schematic plan and editorial concept imagery that clarify the home before construction",
     ],
     materialAtmosphere:
       "The atmosphere is warm, muted, and tactile: limestone-like surfaces, soft plaster, pale timber, linen-like upholstery, warm recessed lighting, sheer fabric, and stone-toned counters create quiet luxury through restraint, texture, and light.",
     clientValue:
       "For a private residential client, the concept clarifies how the home can feel larger, calmer, and more personal without relying on excessive decoration. It translates family needs into storage, study, rest, and ritual spaces that are easy to understand before construction begins.",
     editorialClosing:
-      "Suk Sabai Home shows how an unbuilt residential concept can already carry a complete spatial story: arrival, light, family rhythm, private retreat, and the stillness of everyday life.",
+      "Suk Sabai Home speaks quietly, yet carries strength in its details. By reducing the unnecessary, the design allows light, shadow, material, and everyday rituals to become an essential part of the architecture.",
     materials: [
       "Warm plaster",
       "Light timber",
@@ -324,7 +340,7 @@ export const projects: Project[] = [
       "Integrated cabinetry",
       "Muted wall panels",
     ],
-    photoCredit: "Concept imagery: Aramphabot Studio",
+    photoCredit: "Concept imagery and schematic study: Aramphabot Studio",
     coverImage: image(
       "/images/projects/suk-sabai-home/cover.webp",
       "Suk Sabai Home private courtyard residence concept with soft exterior wall, courtyard tree, warm lighting, and quiet arrival sequence",
@@ -338,6 +354,7 @@ export const projects: Project[] = [
       image("/images/projects/suk-sabai-home/gallery-05-living-room-alt.webp", "Alternative living room concept with tall ceiling, courtyard view, integrated shelving, pantry wall, and quiet luxury atmosphere", "Concept"),
       image("/images/projects/suk-sabai-home/gallery-06-master-bedroom.webp", "Master bedroom concept with soft bed platform, display shelving, warm wall panels, and sheer daylight", "Concept"),
       image("/images/projects/suk-sabai-home/gallery-07-master-bedroom-alt.webp", "Master bedroom concept with twin low beds, soft tones, integrated display shelf, and refined everyday comfort", "Concept"),
+      image("/images/projects/suk-sabai-home/plan-site-program.webp", "Suk Sabai Home schematic site plan showing foyer, shoes storage, terrace, private garden, living room, pantry, kid home work area, bathroom, master bathroom, and site dimensions", "Plan"),
     ],
     featured: true,
     placeholder: false,
@@ -682,6 +699,8 @@ export const projects: Project[] = [
   },
 ];
 
+export const projects = portfolio.filter((project) => !project.placeholder);
+
 export const projectCategories: Array<"All" | ProjectCategory> = [
   "All",
   ...Array.from(new Set(projects.map((project) => project.type))),
@@ -695,5 +714,5 @@ export const projectsBySlug = projects.reduce<Record<string, Project>>((index, p
 }, {});
 
 export function getProjectBySlug(slug: string) {
-  return projectsBySlug[slug];
+  return Object.hasOwn(projectsBySlug, slug) ? projectsBySlug[slug] : undefined;
 }

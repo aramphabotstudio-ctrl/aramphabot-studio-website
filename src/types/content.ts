@@ -23,6 +23,9 @@ export type ImageAsset = {
 };
 
 export type Project = {
+  discipline?: "architecture" | "interior" | "concept";
+  previewIndex?: number;
+  previewCrop?: boolean;
   slug: string;
   title: string;
   location: string;

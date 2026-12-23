@@ -15,8 +15,8 @@ export const journalPosts: JournalPost[] = [
     excerpt:
       "Arrival, pause, reveal, intimacy, and service movement shape how a guest remembers a place.",
     image: image(
-      "/images/journal-hospitality.jpg",
-      "Hospitality design Thailand journal placeholder with layered seating and guest atmosphere"
+      "/images/projects/luca-beach-club-sichon/gallery-05.webp",
+      "The open beachfront lounge under the fabric canopy at Luca Beach Club Sichon"
     ),
   },
   {
@@ -28,8 +28,8 @@ export const journalPosts: JournalPost[] = [
     excerpt:
       "Architecture in Bangkok and Thailand asks for shade, breeze, tactility, and an attentive relationship with site.",
     image: image(
-      "/images/journal-context.jpg",
-      "Architecture firm Thailand journal placeholder showing facade rhythm, shade, and patterned light"
+      "/images/projects/soulciety/gallery-29.webp",
+      "A garden tree shading the white facade of Soulciety Coffee Rayong"
     ),
   },
   {
@@ -41,8 +41,8 @@ export const journalPosts: JournalPost[] = [
     excerpt:
       "Stone, timber, plaster, metal, and fabric hold emotional temperature when they are composed with restraint.",
     image: image(
-      "/images/journal-material.jpg",
-      "Interior design studio Bangkok journal placeholder with warm material study and restrained light"
+      "/images/projects/luca-beach-club-sichon/gallery-02.webp",
+      "Translucent fabric catching light above the Sichon terrace"
     ),
   },
   {
@@ -54,8 +54,8 @@ export const journalPosts: JournalPost[] = [
     excerpt:
       "A strong concept becomes valuable when it guides sequence, detail, buildability, and how people remember a place.",
     image: image(
-      "/images/gallery-light.jpg",
-      "Architecture concept journal placeholder with light, proportion, and spatial sequence"
+      "/images/projects/soulciety/gallery-07.webp",
+      "Timber and reflective ceiling in the Soulciety entrance passage"
     ),
   },
   {
@@ -67,8 +67,8 @@ export const journalPosts: JournalPost[] = [
     excerpt:
       "Spatial design can support positioning, perceived value, operations, photography, and the memory that brings people back.",
     image: image(
-      "/images/workplace.jpg",
-      "Architecture and interior strategy journal placeholder about design value, operations, and brand positioning"
+      "/images/projects/soulciety/gallery-13.webp",
+      "Red display niche and timber merchandise wall at Soulciety Coffee"
     ),
   },
 ];

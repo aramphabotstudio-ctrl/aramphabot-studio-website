@@ -176,7 +176,7 @@ export const siteContent = {
       emailPending: "Email to be confirmed",
       phonePending: "Phone to be confirmed",
       intro:
-        "Share the site, project ambition, approximate scale, timeline, and the atmosphere you want to create. Until a backend is connected, this form prepares a safe email draft or shows the enquiry text for review.",
+        "Tell us about the place, the people who will use it and what you hope to create. You can prepare a brief here and share it with the studio on Facebook.",
       prepareNote:
         "Helpful information to prepare: site address, project type, approximate area, timeline, budget range, existing drawings or photos, and any operational goals.",
       briefTitle: "Brief questions we use to begin",
@@ -206,7 +206,7 @@ export const siteContent = {
       notProvided: "Not provided",
       mailOpening: "Your email app is opening with the prepared enquiry.",
       prepared:
-        "Enquiry prepared. Add the studio email in src/data/site.ts to enable the mail draft link.",
+        "Your draft is ready. It has not been sent. Copy the text below and send it to the studio on Facebook.",
       subject: "Project enquiry for Aramphabot Studio",
     },
     footer: {
@@ -367,7 +367,7 @@ export const siteContent = {
       emailPending: "รอยืนยันอีเมล",
       phonePending: "รอยืนยันเบอร์โทร",
       intro:
-        "เล่าเรื่องไซต์ เป้าหมาย ขนาดโดยประมาณ ระยะเวลา และบรรยากาศที่อยากสร้าง ระหว่างที่ยังไม่มี backend แบบฟอร์มนี้จะเตรียมข้อความอีเมล หรือแสดงข้อความสอบถามเพื่อให้ตรวจทาน",
+        "เล่าให้เราฟังเกี่ยวกับสถานที่ ผู้ใช้งาน และสิ่งที่คุณอยากสร้าง คุณสามารถเตรียมรายละเอียดโครงการที่นี่ แล้วส่งให้สตูดิโอทาง Facebook",
       prepareNote:
         "ข้อมูลที่ช่วยให้เริ่มคุยงานได้ชัดขึ้น: ที่ตั้งไซต์ ประเภทโครงการ พื้นที่โดยประมาณ ระยะเวลา งบประมาณเบื้องต้น แบบหรือภาพถ่ายเดิม และเป้าหมายด้านการใช้งาน",
       briefTitle: "คำถามที่ใช้เริ่มต้นบรีฟ",
@@ -397,7 +397,7 @@ export const siteContent = {
       notProvided: "ไม่ได้ระบุ",
       mailOpening: "ระบบกำลังเปิดแอปอีเมลพร้อมข้อความที่เตรียมไว้",
       prepared:
-        "เตรียมข้อความแล้ว กรุณาเพิ่มอีเมลของสตูดิโอใน src/data/site.ts เพื่อเปิดใช้งานลิงก์อีเมล",
+        "เตรียมข้อความเรียบร้อยแล้ว แต่ยังไม่ได้ส่ง กรุณาคัดลอกข้อความด้านล่างแล้วส่งให้สตูดิโอทาง Facebook",
       subject: "สอบถามโครงการกับ Aramphabot Studio",
     },
     footer: {
@@ -422,7 +422,7 @@ export const categoryLabels: Record<Language, Record<"All" | ProjectCategory, st
   th: {
     All: "ทั้งหมด",
     Residential: "ที่อยู่อาศัย",
-    Hospitality: "โรงแรม",
+    Hospitality: "งานต้อนรับและบริการ",
     Commercial: "พาณิชย์",
     Interior: "งานภายใน",
     Restaurant: "ร้านอาหาร",
@@ -454,28 +454,29 @@ const projectTranslations: Record<string, Partial<Record<Language, Partial<Proje
       title: "Suk Sabai Home",
       location: "กรุงเทพฯ ประเทศไทย",
       year: "2025",
-      scope: "งานออกแบบสถาปัตยกรรมและภายในขั้น schematic design",
-      area: "ไซต์ W12 x L14 ม.",
+      scope: "งานออกแบบสถาปัตยกรรมและภายในขั้น schematic design proposal",
+      area: "ไซต์ W12 x L14 ม.; living room 7.9 x 3.3 ม.; kid home work area 3.3 x 3.8 ม.; bathroom 4.0 x 2.8 ม.",
       shortDescription:
-        "แนวคิดบ้าน courtyard residence ที่ยังไม่ได้ก่อสร้าง ออกแบบจากความสูง แสงธรรมชาติ วัสดุที่นุ่มนวล จังหวะชีวิตครอบครัว และความสงบในชีวิตประจำวัน",
+        "แนวคิดบ้านพักอาศัยร่วมสมัยที่ให้ความนิ่งเป็นหัวใจของการอยู่อาศัย ผ่านแสงจาก courtyard ผนังที่สงบ วัสดุนุ่มนวล และ ritual ในชีวิตประจำวัน",
       concept:
-        "บ้านบนพื้นที่แคบที่ถูกเปลี่ยนให้เป็น retreat ของครอบครัว ผ่านความสูง จังหวะ แสงธรรมชาติที่ถูกกรอง และ threshold ของสวนส่วนตัว",
+        "บ้านที่ให้ความนิ่งเป็นหัวใจของการอยู่อาศัย",
       overview:
-        "Suk Sabai Home เป็นงานศึกษาแนวคิดสถาปัตยกรรมและภายในสำหรับบ้านพักอาศัยส่วนตัวในขั้น concept โดยวางไซต์ขนาด 12 x 14 เมตรให้เป็นลำดับประสบการณ์ของการมาถึง สวนพักสายตา living room ที่โปร่งสูง พื้นที่เรียนรู้ของเด็ก พื้นที่พักผ่อนส่วนตัว และ ritual ของห้องน้ำ ผ่าน quiet luxury ที่เกิดจากสัดส่วนและความยับยั้งชั่งใจ ไม่ใช่การตกแต่งที่มากเกินไป",
+        "Suk Sabai Home เป็นงานแนวคิดบ้านพักอาศัยร่วมสมัยที่พัฒนาจากแนวคิด Calm Courtyard Minimal วิธีคิดนี้ไม่ได้เริ่มต้นจากรูปทรงเพียงอย่างเดียว แต่เริ่มจากจังหวะของชีวิตประจำวัน ค่อย ๆ ดึงผู้อยู่อาศัยออกจากเสียงรบกวนของโลกภายนอก เข้าสู่สภาวะที่นิ่งกว่า เบากว่า และมีความ grounded มากขึ้น",
       siteContext:
         "ข้อมูลจากแบบต้นทางระบุไซต์หน้า 12 เมตร ลึก 14 เมตร และเชื่อมต่อกับบ้านหลัก การวางผังประกอบด้วย foyer, shoes storage, terrace, private garden, living room, pantry, kid home work area, bedroom foyer, walk-in closet, bathroom และ master bathroom",
       spatialSequence:
-        "ประสบการณ์เริ่มจากผนังภายนอกที่สงบและต้นไม้ใน courtyard จากนั้นค่อย ๆ เปลี่ยนจากภายนอกเข้าสู่ภายใน เปิดออกสู่ living room ที่สูงโปร่ง แล้วไหลต่อไปยังพื้นที่ที่เป็นส่วนตัวขึ้น ทั้งมุมเรียน ห้องพักผ่อน พื้นที่อาบน้ำ storage และกิจวัตรประจำวันภายใต้แสงอบอุ่น",
+        "ประสบการณ์เริ่มจากผนังภายนอกที่สงบและต้นไม้ใน courtyard จากนั้นค่อย ๆ เปลี่ยนจากภายนอกเข้าสู่ภายใน เปิดออกสู่ living room สูงโปร่งที่สัมพันธ์กับ courtyard แล้วไหลต่อไปยังพื้นที่ที่เป็นส่วนตัวขึ้น ทั้งมุมเรียน ห้องพักผ่อน พื้นที่อาบน้ำ storage และกิจวัตรประจำวันภายใต้แสงอบอุ่น",
       brandPromise:
         "บ้านพักอาศัยที่ควรถูกจดจำจากความสงบ แสงธรรมชาติ ความสบายของครอบครัว และความหรูหราอย่างนุ่มนวลในชีวิตประจำวัน",
       spatialMetaphor:
-        "ภาชนะของ courtyard ที่เงียบสงบ ซึ่งใช้แสง ความสูง และวัสดุอบอุ่น เปลี่ยนกิจวัตรธรรมดาให้กลายเป็น ritual เล็ก ๆ ของการพักใจ",
+        "ภาชนะของ courtyard ที่เงียบสงบ ซึ่งใช้แสง เงา ผนังนิ่ง และวัสดุอบอุ่น เปลี่ยนกิจวัตรธรรมดาให้กลายเป็น ritual เล็ก ๆ ของการพักใจ",
       experienceSequence: [
         "เข้าถึงผ่าน facade ส่วนตัวที่เรียบสงบ",
         "ผ่าน threshold ของต้นไม้ใน courtyard และแสงอุ่นภายนอก",
+        "เข้าสู่ foyer, shoes storage, terrace และ private garden pause",
         "เปิดออกสู่ living room สูงโปร่งและ pantry edge",
         "หยุดพักที่ kid home work area และ window seat ของครอบครัว",
-        "ถอยเข้าสู่ master bedroom และลำดับพื้นที่อาบน้ำ",
+        "ถอยเข้าสู่ bedroom foyer, walk-in closet, bathroom และ master bathroom sequence",
         "เหลือความทรงจำของความนิ่ง โทนสีอ่อน และความสงบในชีวิตประจำวัน",
       ],
       memoryMoments: [
@@ -488,17 +489,21 @@ const projectTranslations: Record<string, Partial<Record<Language, Partial<Proje
       businessLogic:
         "แม้เป็นงานบ้านพักอาศัยส่วนตัวในขั้นแนวคิด โปรเจกต์นี้แสดงให้เห็นว่า Aramphabot Studio สามารถแปลงพื้นที่จำกัด จังหวะชีวิตครอบครัว ความต้องการ storage และความสบายในชีวิตประจำวัน ให้กลายเป็นสภาพแวดล้อมที่มีมูลค่าทางการรับรู้สูงตั้งแต่ก่อนเริ่มก่อสร้าง",
       designNarrative: [
-        "โปรเจกต์เริ่มจาก footprint ที่กะทัดรัด ไม่ใช่ไซต์ขนาดใหญ่ แนวคิดจึงไม่ได้มองความแคบเป็นข้อจำกัด แต่ใช้ความสูง ช่องเปิด built-in storage และต้นไม้ใน courtyard เพื่อทำให้บ้านรู้สึกเป็นระเบียบ โปร่ง และชัดเจนทางอารมณ์",
-        "living room ถูกพัฒนาเป็น memory point หลักของบ้าน: ห้องสูงโปร่งที่มีแสงธรรมชาติ โซฟายาว โต๊ะหินเตี้ย ชั้นวางของอบอุ่น ฉาก pantry และเส้นโค้งของ volume ด้านบนที่ช่วยให้พื้นที่แคบมีความรู้สึกปล่อยวาง",
-        "พื้นที่ส่วนตัวใช้ภาษาความนิ่งเดียวกัน kid home work area รวม storage โต๊ะทำงาน window seat และแสงธรรมชาติให้กลายเป็นมุมเรียนที่สงบ ส่วน master bedroom และ bathroom ใช้โทนอ่อน รายละเอียดโค้ง แสง pendant และผิวหินเพื่อสร้างการพักผ่อนโดยไม่ต้องอาศัยความหวือหวา",
+        "หัวใจของโปรเจกต์คือ central courtyard ที่ไม่ได้ถูกมองเป็นเพียงสวนหรือช่องว่างเปิด แต่เป็น emotional threshold เป็นพื้นที่ให้สายตาได้พัก เป็นแหล่งแสงธรรมชาติ และเป็น breathing space ของบ้านตลอดทั้งวัน",
+        "ภาษาทางสถาปัตยกรรมถูกนิยามด้วย monolithic volumes ที่สงบและช่องเปิดที่ควบคุมอย่างแม่นยำ ผิวโค้งและผนังทึบไม่ได้ถูกใช้เพื่อการตกแต่ง แต่เป็นเครื่องมือทางพื้นที่สำหรับกรองมุมมอง ทำให้แสงนุ่มลง และชะลอการเคลื่อนจากโลกภายนอกเข้าสู่พื้นที่ภายใน",
+        "ผังถูกออกแบบเป็นลำดับจาก public ไป private อย่างนุ่มนวล: การมาถึง การเก็บรองเท้า terrace สวน living pantry มุมเรียนรู้ พื้นที่พักผ่อน dressing และ bathing แต่ละพื้นที่มีขนาดกะทัดรัด แต่ถูกจัดสัดส่วนให้ circulation, storage, daylight และ furniture placement รู้สึกตั้งใจ",
+        "ภายใน พื้นที่ living หลักสัมพันธ์กับ courtyard อย่างเป็นธรรมชาติ สร้างความเชื่อมโยงระหว่างคน แสง สีเขียว และความเงียบ living room, มุมเรียนของเด็ก และพื้นที่ส่วนตัวถูกเรียงลำดับเพื่อให้บ้านไม่ได้เป็นเพียงที่อยู่อาศัย แต่เป็นพื้นที่สำหรับหยุดพัก ฟื้นตัว และกลับมาหาตัวเอง",
       ],
       keyDesignMoves: [
         "courtyard arrival พร้อมต้นไม้หนึ่งต้นเป็น marker ของ threshold",
+        "แนวคิด Calm Courtyard Minimal ที่จัดบ้านรอบความนิ่ง แสง และจังหวะชีวิตประจำวัน",
+        "monolithic volumes และ controlled openings ที่ช่วยกรองมุมมองและทำให้แสงนุ่มลง",
+        "zoning ของชีวิตประจำวันจาก foyer และ storage ไปสู่ living, study, bedroom และ bathing",
         "living room สูงโปร่งเพื่อขยายความรู้สึกของพื้นที่แคบ",
         "built-in storage สำหรับรองเท้า หนังสือ ของเล่น wardrobe และกิจวัตรครอบครัว",
         "ความต่อเนื่องของวัสดุอ่อนนุ่มระหว่าง living, study, bedroom และ bathroom",
         "ใช้แสงซ่อนและแสงธรรมชาติเป็นตัวสร้างบรรยากาศหลัก",
-        "การนำเสนอแบบ editorial เพื่อให้ mood ของโปรเจกต์ชัดเจนก่อนการก่อสร้าง",
+        "แปล schematic plan และ concept imagery ให้สื่อสารบ้านได้ชัดก่อนการก่อสร้าง",
       ],
       materialAtmosphere:
         "บรรยากาศของโครงการอบอุ่น นุ่ม และสัมผัสได้: ผิวคล้าย limestone ปูนฉาบเนียน ไม้สีอ่อน upholstery คล้าย linen แสงซ่อนโทนอุ่น ผ้าม่านโปร่ง และเคาน์เตอร์โทนหิน ทำให้ quiet luxury เกิดจากความยับยั้ง พื้นผิว และแสง",
@@ -516,6 +521,7 @@ const projectTranslations: Record<string, Partial<Record<Language, Partial<Proje
         "built-in cabinetry",
         "wall panel โทน muted",
       ],
+      photoCredit: "ภาพแนวคิดและงานศึกษา schematic: Aramphabot Studio",
     },
   },
   "luca-beach-club-sichon": {

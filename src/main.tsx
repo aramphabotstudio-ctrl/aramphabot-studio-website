@@ -1,6 +1,11 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import "@fontsource-variable/oswald/wght.css";
+import "@fontsource-variable/dm-sans/wght.css";
+import "@fontsource/ibm-plex-sans-thai/thai-400.css";
+import "@fontsource/ibm-plex-sans-thai/thai-500.css";
+import "@fontsource/ibm-plex-sans-thai/thai-600.css";
 import "./styles.css";
 
 createRoot(document.getElementById("root")!).render(
