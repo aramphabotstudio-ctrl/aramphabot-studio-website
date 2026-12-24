@@ -11,15 +11,11 @@ import {
   X,
 } from "lucide-react";
 import {
-  defaultLanguage,
   getCategoryLabel,
   getProcessCopy,
   getProjectCopy,
   getServiceCopy,
   getStatusLabel,
-  isLanguage,
-  languages,
-  localeByLanguage,
   siteContent,
   type Language,
 } from "@/data/i18n";
@@ -32,26 +28,11 @@ import {
   projects,
 } from "@/data/projects";
 import { services } from "@/data/services";
-import {
-  defaultSeo,
-  getAbsoluteAssetUrl,
-  getAbsoluteUrl,
-  getLocalizedPath,
-  getProjectPath,
-  getProjectSeo,
-  getSeoById,
-  getStructuredData,
-  seoById,
-  seoByPath,
-} from "@/data/seo";
+import { getLocalizedPath, getProjectPath, type SitePage } from "@/data/seo";
 import { navigation, siteConfig } from "@/data/site";
 import type { ImageAsset, Project, ProjectImageCategory } from "@/types/content";
-import type { SeoEntry, SeoPageId } from "@/data/seo";
+import { serviceQuestions } from "@/data/serviceQuestions";
 
-type RouteState = {
-  pageId: SeoPageId;
-  projectSlug?: string;
-};
 type ContactStatus = {
   message: string;
   draft?: string;
@@ -136,206 +117,29 @@ function getProjectImageCategory(image: ImageAsset): ProjectImageCategory {
   return "Completed";
 }
 
-function getRouteStateFromLocation(): RouteState {
-  if (typeof window === "undefined") {
-    return { pageId: "home" };
-  }
-
-  return getRouteStateFromPath(window.location.pathname, window.location.hash);
-}
-
-function getRouteStateFromPath(pathname: string, hash = ""): RouteState {
-  const path = pathname.replace(/\/$/, "") || "/";
-  const hashId = hash.replace("#", "") as SeoPageId;
-
-  if (hashId && seoById[hashId]) {
-    return { pageId: hashId };
-  }
-
-  if (path.startsWith("/projects/")) {
-    const projectSlug = path.split("/").filter(Boolean)[1];
-    return { pageId: "projects", projectSlug };
-  }
-
-  const pageFromPath = seoByPath[path];
-  if (pageFromPath) {
-    return { pageId: pageFromPath.id };
-  }
-
-  return { pageId: "home" };
-}
-
-function getInitialLanguage(): Language {
-  if (typeof window === "undefined") {
-    return defaultLanguage;
-  }
-
-  const queryLanguage = new URLSearchParams(window.location.search).get("lang");
-  if (isLanguage(queryLanguage)) {
-    return queryLanguage;
-  }
-
-  try {
-    const storedLanguage = window.localStorage.getItem("aramphabot-language");
-    if (isLanguage(storedLanguage)) {
-      return storedLanguage;
-    }
-  } catch {
-    return defaultLanguage;
-  }
-
-  return defaultLanguage;
-}
-
-function updateDocumentMetadata(page: SeoEntry, language: Language, project?: Project) {
-  const localizedPath = getLocalizedPath(page.path, language);
-  const absolutePageUrl = getAbsoluteUrl(localizedPath);
-  const imageAlt =
-    project?.coverImage.alt ||
-    (language === "th"
-      ? "ผลงานสถาปัตยกรรมและออกแบบภายในของ Aramphabot Studio"
-      : "Aramphabot Studio architecture and interior design portfolio");
-
-  document.title = page.title;
-
-  setMetaTag("name", "description", page.description);
-  setMetaTag("name", "robots", "index, follow");
-  setMetaTag("name", "author", siteConfig.name);
-  setMetaTag("name", "twitter:card", "summary_large_image");
-  setMetaTag("name", "twitter:title", page.title);
-  setMetaTag("name", "twitter:description", page.description);
-  setMetaTag("name", "twitter:image", getAbsoluteAssetUrl(page.image));
-
-  setMetaTag("property", "og:site_name", siteConfig.name);
-  setMetaTag("property", "og:title", page.title);
-  setMetaTag("property", "og:description", page.description);
-  setMetaTag("property", "og:type", project ? "article" : "website");
-  setMetaTag("property", "og:url", absolutePageUrl);
-  setMetaTag("property", "og:image", getAbsoluteAssetUrl(page.image));
-  setMetaTag("property", "og:image:alt", imageAlt);
-  setMetaTag("property", "og:locale", localeByLanguage[language]);
-
-  setCanonicalLink(absolutePageUrl);
-  setAlternateLinks(page.path);
-  setStructuredData(getStructuredData(page, project, language));
-}
-
-function setMetaTag(attribute: "name" | "property", key: string, content: string) {
-  let element = document.head.querySelector<HTMLMetaElement>(
-    `meta[${attribute}="${key}"]`
-  );
-
-  if (!element) {
-    element = document.createElement("meta");
-    element.setAttribute(attribute, key);
-    document.head.appendChild(element);
-  }
-
-  element.content = content;
-}
-
-function setCanonicalLink(href: string) {
-  let element = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-
-  if (!element) {
-    element = document.createElement("link");
-    element.rel = "canonical";
-    document.head.appendChild(element);
-  }
-
-  element.href = href;
-}
-
-function setAlternateLinks(path: string) {
-  document.head
-    .querySelectorAll<HTMLLinkElement>('link[data-i18n-alternate="true"]')
-    .forEach((element) => element.remove());
-
-  languages.forEach((option) => {
-    const element = document.createElement("link");
-    element.rel = "alternate";
-    element.setAttribute("hreflang", option.code);
-    element.href = getAbsoluteUrl(getLocalizedPath(path, option.code));
-    element.dataset.i18nAlternate = "true";
-    document.head.appendChild(element);
-  });
-
-  const fallback = document.createElement("link");
-  fallback.rel = "alternate";
-  fallback.setAttribute("hreflang", "x-default");
-  fallback.href = getAbsoluteUrl(getLocalizedPath(path, defaultLanguage));
-  fallback.dataset.i18nAlternate = "true";
-  document.head.appendChild(fallback);
-}
-
-function setStructuredData(data: Array<Record<string, unknown>>) {
-  let element = document.getElementById("structured-data") as HTMLScriptElement | null;
-
-  if (!element) {
-    element = document.createElement("script");
-    element.id = "structured-data";
-    element.type = "application/ld+json";
-    document.head.appendChild(element);
-  }
-
-  element.textContent = JSON.stringify(data);
-}
-
 function getNavigationKey(href: string): NavigationKey {
   return navigationKeyByHref[href] ?? "home";
 }
 
-function App() {
-  const [language, setLanguage] = useState<Language>(() => getInitialLanguage());
+function App({ page, language, project: selected }: SitePage) {
   const [contactStatus, setContactStatus] = useState<ContactStatus | null>(null);
-  const { pageId, projectSlug } = getRouteStateFromLocation();
-  const selected = projectSlug ? getProjectBySlug(projectSlug) : undefined;
+  const [formReady, setFormReady] = useState(false);
+  const [suffix, setSuffix] = useState("");
+  const pageId = page.id;
   const home = pageId === "home";
   const content = siteContent[language];
   const text = portfolioText[language];
-  const htmlLanguage = language;
   const path = (url: string) => getLocalizedPath(url, language);
   const ContactHeading = home ? "h2" : "h1";
 
-
+  // Query filters and fragment links share the same pre-rendered page.
   useEffect(() => {
-    document.documentElement.lang = htmlLanguage;
-    document.documentElement.classList.toggle("thai-copy", language === "th");
-
-    try {
-      window.localStorage.setItem("aramphabot-language", language);
-    } catch {
-      // Language still works from state if storage is unavailable.
-    }
-  }, [htmlLanguage, language]);
-
-  useEffect(() => {
-    const pageSeo = selected ? getProjectSeo(selected, language) : getSeoById(pageId, language) ?? defaultSeo;
-    updateDocumentMetadata(pageSeo, language, selected);
-    if (projectSlug && !selected) location.replace(getLocalizedPath("/projects", language));
-  }, [selected, pageId, language, projectSlug]);
-
-  useEffect(() => {
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    const sync = () => setSuffix(location.search + location.hash);
+    sync();
+    setFormReady(true);
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
   }, []);
-
-
-  function switchLanguage(nextLanguage: Language) {
-    if (nextLanguage === language) {
-      return;
-    }
-
-    const url = new URL(window.location.href);
-    if (nextLanguage === defaultLanguage) {
-      url.searchParams.delete("lang");
-    } else {
-      url.searchParams.set("lang", nextLanguage);
-    }
-
-    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
-    setContactStatus(null);
-    setLanguage(nextLanguage);
-  }
 
   function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -382,12 +186,12 @@ function App() {
   }
 
   return (
-    <div className="typographic-system" lang={htmlLanguage}>
-      <Header language={language} switchLanguage={switchLanguage} />
+    <div className="typographic-system" lang={language}>
+      <Header language={language} path={page.path} suffix={suffix} />
       <main>
         {home && <Hero language={language} />}
         {(home || (pageId === "projects" && !selected)) && (
-          <ProjectIndex language={language} home={home} />
+          <ProjectIndex language={language} home={home} search={suffix.split("#")[0]} />
         )}
         {selected && (
           <div className="detail">
@@ -577,7 +381,7 @@ function App() {
                     </p>
                   </div>
                   <div>
-                    <h3 className="font-serif text-[2.12rem] leading-[1.03] md:text-[2.7rem]">{serviceCopy.title}</h3>
+                    <h2 className="font-serif text-[2.12rem] leading-[1.03] md:text-[2.7rem]">{serviceCopy.title}</h2>
                     <p className="mt-5 max-w-2xl text-base leading-8 text-charcoal/70 md:text-lg">{serviceCopy.summary}</p>
                     <p className="mt-6 text-[9px] font-medium uppercase leading-6 text-charcoal/75">
                       {serviceCopy.clientType}
@@ -595,6 +399,26 @@ function App() {
               );
             })}
           </div>
+          <section className="mt-20 grid gap-9 lg:grid-cols-[0.28fr_0.72fr]" aria-labelledby="questions">
+            <h2 id="questions" className="text-3xl">{serviceQuestions[language].title}</h2>
+            <div>
+              {serviceQuestions[language].items.map(({ question, answer, slug }) => {
+                const example = slug ? getProjectBySlug(slug) : undefined;
+                if (slug && !example) return null;
+                return (
+                  <article key={question} className="border-t border-ink/15 py-7">
+                    <h3 className="text-2xl">{question}</h3>
+                    <p className="mt-3 max-w-2xl leading-8 text-charcoal/75">{answer}</p>
+                    <a className="mt-4 inline-flex items-center gap-2 underline underline-offset-4"
+                      href={path(example ? getProjectPath(example) : "/contact")}>
+                      {example ? getProjectCopy(example, language).title : content.navigation.contact}
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
         </Section>
         )}
         {pageId === "process" && (
@@ -612,7 +436,7 @@ function App() {
                 <article key={step.eyebrow} className="grid grid-cols-[3.5rem_1fr] gap-5 border-t border-ink/12 py-8">
                   <p className="font-serif text-[1.7rem] text-charcoal/35">{stepCopy.eyebrow}</p>
                   <div>
-                    <h3 className="font-serif text-[2rem] leading-[1.03]">{stepCopy.title}</h3>
+                    <h2 className="font-serif text-[2rem] leading-[1.03]">{stepCopy.title}</h2>
                     <p className="mt-3 leading-7 text-charcoal/72">{stepCopy.description}</p>
                   </div>
                 </article>
@@ -682,7 +506,7 @@ function App() {
               </div>
             </div>
 
-            <form className="grid gap-6 border-y border-ink/10 py-8" aria-label={content.contact.formLabel} onSubmit={handleContactSubmit}>
+            <form method="post" className="grid gap-6 border-y border-ink/10 py-8" aria-label={content.contact.formLabel} onSubmit={handleContactSubmit}>
               <p className="editorial-kicker text-charcoal/75">{content.contact.formLabel}</p>
               <div className="grid gap-6 md:grid-cols-2">
                 {contactFieldKeys.map((field) => {
@@ -730,6 +554,7 @@ function App() {
               <button
                 className="group mt-2 inline-flex w-full items-center justify-between border border-ink/20 px-6 py-4 text-[10px] font-medium uppercase transition duration-300 hover:border-ink hover:bg-ink hover:text-bone sm:w-auto sm:min-w-72"
                 type="submit"
+                disabled={!formReady}
               >
                 {content.contact.submit}
                 <ArrowUpRight className="transition group-hover:translate-x-1 group-hover:-translate-y-1" size={16} aria-hidden="true" />
@@ -806,8 +631,6 @@ function ProjectDetail({
   discussProjectLabel: string;
   relatedProjects: Project[];
 }) {
-  const [activeGalleryCategory, setActiveGalleryCategory] =
-    useState<ProjectImageCategory>("Completed");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [pointerStartX, setPointerStartX] = useState<number | null>(null);
   const [pointerDeltaX, setPointerDeltaX] = useState(0);
@@ -828,6 +651,8 @@ function ProjectDetail({
   const availableGalleryCategories = galleryCategoryOrder.filter(
     (category) => categorizedGalleryImages[category].length > 0
   );
+  const [activeGalleryCategory, setActiveGalleryCategory] =
+    useState<ProjectImageCategory>(availableGalleryCategories[0] ?? "Completed");
   const activeGalleryImages =
     categorizedGalleryImages[activeGalleryCategory].length > 0
       ? categorizedGalleryImages[activeGalleryCategory]
@@ -950,6 +775,7 @@ function ProjectDetail({
         <div className="image-frame image-frame-subtle aspect-[4/5] bg-stone lg:aspect-[4/5] self-start">
           <ProjectImage
             image={project.coverImage}
+            priority
             className="h-full w-full object-cover"
           />
         </div>
@@ -967,6 +793,7 @@ function ProjectDetail({
           <p className="mt-7 max-w-2xl font-serif text-[1.65rem] leading-[1.08] text-charcoal/78 md:text-[2.55rem]">
             {project.concept}
           </p>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-charcoal/75">{project.shortDescription}</p>
           <a href="#project-gallery" className="mt-6 inline-flex gap-2 items-center underline underline-offset-4">{labels.gallery} <ArrowDown size={18} /></a>
 
           <div className="mt-12 grid border-t border-ink/12 sm:grid-cols-2">
@@ -1258,9 +1085,11 @@ function ProjectDetail({
 function ProjectImage({
   image,
   className,
+  priority = false,
 }: {
   image: ImageAsset;
   className: string;
+  priority?: boolean;
 }) {
   const [failed, setFailed] = useState(!image.src);
   const source = failed || !image.src ? projectImageFallback : image;
@@ -1274,7 +1103,8 @@ function ProjectImage({
       src={source.src}
       alt={source.alt}
       className={className}
-      loading="lazy"
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
       decoding="async"
       onError={() => setFailed(true)}
     />

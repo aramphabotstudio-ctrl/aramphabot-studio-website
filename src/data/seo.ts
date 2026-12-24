@@ -1,13 +1,10 @@
 import {
   defaultLanguage,
   getProjectCopy,
-  getServiceCopy,
-  localeByLanguage,
+  languages,
   type Language,
 } from "@/data/i18n";
 import { projects } from "@/data/projects";
-import { services } from "@/data/services";
-import { siteConfig } from "@/data/site";
 import type { Project } from "@/types/content";
 
 export type SeoPageId =
@@ -28,20 +25,6 @@ export type SeoEntry = {
 };
 
 const heroImage = "/images/projects/luca-beach-club-sichon/cover.webp";
-const baseUrl = siteConfig.url.replace(/\/$/, "");
-
-export const architectureKeywords = [
-  "architecture studio Bangkok",
-  "architecture firm Thailand",
-  "hospitality design Thailand",
-  "interior design studio Bangkok",
-  "boutique hotel design",
-  "pool villa design Thailand",
-  "cafe design Bangkok",
-  "restaurant design Thailand",
-  "Aramphabot Studio",
-];
-
 export const seoPagesByLanguage: Record<Language, SeoEntry[]> = {
   en: [
     {
@@ -161,45 +144,9 @@ export const seoPagesByLanguage: Record<Language, SeoEntry[]> = {
   ],
 };
 
-export const seoPages = seoPagesByLanguage.en;
-export const defaultSeo = seoPages[0];
-
-export const seoByPath = seoPages.reduce<Record<string, SeoEntry>>((index, page) => {
-  index[page.path] = page;
-  return index;
-}, {});
-
-export const seoById = seoPages.reduce<Record<SeoPageId, SeoEntry>>(
-  (index, page) => {
-    index[page.id] = page;
-    return index;
-  },
-  {} as Record<SeoPageId, SeoEntry>
-);
-
-export function getSeoById(id: SeoPageId, language: Language = defaultLanguage) {
-  return seoPagesByLanguage[language].find((page) => page.id === id) ?? seoById[id] ?? defaultSeo;
-}
-
 export function getLocalizedPath(path: string, language: Language = defaultLanguage) {
-  if (language === defaultLanguage) {
-    return path;
-  }
-
-  return `${path}${path.includes("?") ? "&" : "?"}lang=${language}`;
-}
-
-export function getAbsoluteUrl(path = "/") {
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  return `${baseUrl}${normalizedPath}`;
-}
-
-export function getAbsoluteAssetUrl(path: string) {
-  if (/^https?:\/\//i.test(path)) {
-    return path;
-  }
-
-  return getAbsoluteUrl(path);
+  if (language === defaultLanguage) return path;
+  return path === "/" ? `/${language}` : `/${language}${path}`;
 }
 
 export function getProjectPath(project: Project) {
@@ -228,105 +175,23 @@ export function getProjectSeo(project: Project, language: Language = defaultLang
   };
 }
 
-function isStructuredDataEntry(value: Record<string, unknown> | null): value is Record<string, unknown> {
-  return value !== null;
-}
+export type SitePage = {
+  page: SeoEntry;
+  language: Language;
+  project?: Project;
+};
 
-export function getStructuredData(
-  page: SeoEntry,
-  project?: Project,
-  language: Language = defaultLanguage
-): Array<Record<string, unknown>> {
-  const localizedHome = getSeoById("home", language);
-  const localizedProject = project ? getProjectCopy(project, language) : undefined;
-  const localizedProjects = projects.map((item) => getProjectCopy(item, language));
-  const localizedServices = services.map((service) => getServiceCopy(service, language));
-  const inLanguage = language === "th" ? "th" : "en";
-  const pageUrl = getAbsoluteUrl(getLocalizedPath(page.path, language));
+// One route table for browser navigation, static pages and the sitemap.
+export const sitePages = languages.flatMap<SitePage>(({ code }) => [
+  ...seoPagesByLanguage[code].map(page => ({ page, language: code })),
+  ...projects.map(project => ({
+    page: getProjectSeo(project, code),
+    language: code,
+    project,
+  })),
+]);
 
-  const organization: Record<string, unknown> = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: siteConfig.shortName,
-    description: localizedHome.description,
-    url: getAbsoluteUrl(getLocalizedPath("/", language)),
-    image: getAbsoluteAssetUrl(heroImage),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress:
-        "289/199 Pleno Phaholyothin Soi 24, Phahonyothin 54/1 Road, Sai Mai",
-      addressLocality: "Bangkok",
-      postalCode: "10220",
-      addressCountry: "TH",
-    },
-    areaServed: ["Bangkok", "Thailand"],
-    knowsAbout: architectureKeywords,
-    serviceType: localizedServices.map((service) => service.title),
-    inLanguage,
-  };
-
-  const website: Record<string, unknown> = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: siteConfig.name,
-    url: getAbsoluteUrl(getLocalizedPath("/", language)),
-    description: localizedHome.description,
-    inLanguage,
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.shortName,
-    },
-  };
-
-  const webpage: Record<string, unknown> = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: page.title,
-    description: page.description,
-    url: pageUrl,
-    image: getAbsoluteAssetUrl(page.image),
-    inLanguage,
-    isPartOf: {
-      "@type": "WebSite",
-      name: siteConfig.name,
-      url: getAbsoluteUrl(getLocalizedPath("/", language)),
-    },
-  };
-
-  const projectData: Record<string, unknown> | null = project && localizedProject
-    ? {
-        "@context": "https://schema.org",
-        "@type": "CreativeWork",
-        name: localizedProject.title,
-        description: localizedProject.shortDescription,
-        url: getAbsoluteUrl(getLocalizedPath(getProjectPath(project), language)),
-        image: getAbsoluteAssetUrl(project.coverImage.src || heroImage),
-        creator: {
-          "@type": "Organization",
-          name: siteConfig.shortName,
-        },
-        inLanguage,
-        locationCreated: localizedProject.location,
-      }
-    : null;
-
-  const projectList: Record<string, unknown> | null =
-    page.id === "projects"
-      ? {
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          name: language === "th" ? "ผลงานของ Aramphabot Studio" : "Aramphabot Studio project portfolio",
-          inLanguage,
-          itemListElement: localizedProjects.map((item, index) => ({
-            "@type": "ListItem",
-            position: index + 1,
-            name: item.title,
-            url: getAbsoluteUrl(getLocalizedPath(getProjectPath(projects[index]), language)),
-          })),
-        }
-      : null;
-
-  return [organization, website, webpage, projectData, projectList].filter(
-    isStructuredDataEntry
-  );
+export function resolvePage(pathname: string) {
+  const path = pathname.replace(/\.html$|\/$/, "") || "/";
+  return sitePages.find(({ page, language }) => getLocalizedPath(page.path, language) === path);
 }

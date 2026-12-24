@@ -29,7 +29,7 @@ function Photo({ project, hero = false }: { project: Project; hero?: boolean }) 
   );
 }
 
-export function Header({ language, switchLanguage }: Locale & { switchLanguage: (lang: Language) => void }) {
+export function Header({ language, path, suffix }: Locale & { path: string; suffix: string }) {
   const content = siteContent[language];
   const text = portfolioText[language];
   const dialog = useRef<HTMLDialogElement>(null);
@@ -51,15 +51,16 @@ export function Header({ language, switchLanguage }: Locale & { switchLanguage: 
     ["/journal", content.navigation.journal],
     ["/contact", content.navigation.contact],
   ];
-  const current = new URL(location.href);
-  current.searchParams.delete("lang");
-  const active = current.pathname + current.search;
+  const active = path + suffix.split("#")[0];
+  const brand = (
+    <a className="brand" href={href("/")} aria-label={content.header.homeLabel}>
+      <span className="mark" aria-hidden="true"><img src="/images/aramphabot-logo.jpg" alt="" /></span>
+      {siteConfig.shortName}
+    </a>
+  );
   return (
     <header className="masthead" onKeyDown={e => { if (e.key === "Escape") setMenu(false); }}>
-      <a className="brand" href={href("/")} aria-label={content.header.homeLabel}>
-        <span className="mark" aria-hidden="true"><img src="/images/aramphabot-logo.jpg" alt="" /></span>
-        {siteConfig.shortName}
-      </a>
+      {path === "/" ? <h1 className="mr-auto">{brand}</h1> : brand}
       <nav id="primary" className={menu ? "navigation open" : "navigation"}>
         {links.map(([path, title]) => (
           <a key={path} href={href(path)} aria-current={active === path ? "page" : undefined}>{title}</a>
@@ -68,8 +69,9 @@ export function Header({ language, switchLanguage }: Locale & { switchLanguage: 
       <div className="tools">
         <div role="group" aria-label={content.header.languageLabel} className="languages">
           {languages.map(option => (
-            <button key={option.code} aria-pressed={language === option.code}
-              title={option.name} onClick={() => switchLanguage(option.code)}>{option.label}</button>
+            <a key={option.code} href={getLocalizedPath(path, option.code) + suffix}
+              hrefLang={option.code} lang={option.code} title={option.name}
+              aria-current={language === option.code ? "true" : undefined}>{option.label}</a>
           ))}
         </div>
         <button className="find" aria-label={text.search} onClick={() => {
@@ -97,7 +99,7 @@ export function Header({ language, switchLanguage }: Locale & { switchLanguage: 
             {found.length > 0 && <h2>{content.navigation.projects}</h2>}
             {found.map(project => (
               <a key={project.slug} href={href(getProjectPath(project))}>
-                <img width="64" height="44" className="h-11 object-cover" src={preview(project).src} alt="" />
+                <img loading="lazy" width="64" height="44" className="h-11 object-cover" src={preview(project).src} alt="" />
                 {getProjectCopy(project, language).title}<ArrowUpRight />
               </a>
             ))}
@@ -120,7 +122,7 @@ export function Hero({ language }: Locale) {
   const start = useRef<number | null>(null);
   const text = portfolioText[language];
   const count = highlights.length;
-  if (!count) return <h1 className="p-10">{siteConfig.shortName}</h1>;
+  if (!count) return null;
   const project = getProjectCopy(highlights[slide], language);
   const move = (by: number) => setSlide(n => (n + by + count) % count);
   return (
@@ -140,7 +142,7 @@ export function Hero({ language }: Locale) {
         <Photo key={project.slug} project={project} hero />
         <div className="hero-title" aria-live="polite">
           <p>{project.status === "Concept" ? text.concept : getCategoryLabel(project.type, language)} <span>/</span> {project.location}</p>
-          <h1>{project.title} <ArrowUpRight strokeWidth={1.6} aria-hidden="true" /></h1>
+          <h2>{project.title} <ArrowUpRight strokeWidth={1.6} aria-hidden="true" /></h2>
         </div>
       </a>
       {count > 1 && (
@@ -188,27 +190,28 @@ function Rail({ language, title, path, children }: Locale & { title: string; pat
   );
 }
 
-function ProjectCard({ project, language }: Locale & { project: Project }) {
+function ProjectCard({ project, language, home }: Locale & { project: Project; home: boolean }) {
+  const Heading = home ? "h3" : "h2";
   const copy = getProjectCopy(project, language);
   return (
     <a className="work" href={getLocalizedPath(getProjectPath(project), language)}>
       <Photo project={project} />
-      <div className="work-name"><h3>{copy.title}</h3><ArrowUpRight aria-hidden="true"/></div>
+      <div className="work-name"><Heading>{copy.title}</Heading><ArrowUpRight aria-hidden="true"/></div>
       <p>{getCategoryLabel(project.type, language)} / {copy.location}</p>
       <p>{getStatusLabel(project.status, language)} {/^\d{4}$/.test(project.year) && project.year}</p>
     </a>
   );
 }
 
-export function ProjectIndex({ language, home }: Locale & { home: boolean }) {
+export function ProjectIndex({ language, home, search }: Locale & { home: boolean; search: string }) {
   const text = portfolioText[language];
   const content = siteContent[language];
-  const params = new URLSearchParams(location.search);
+  const params = new URLSearchParams(search);
   const discipline = disciplines.find(key => key === params.get("discipline"));
   const category = projectCategories.find(key => key === params.get("type"));
   const list = home ? highlights : projects.filter(item => discipline ? item.discipline === discipline :
     !category || category === "All" || category === item.type);
-  const cards = list.map(project => <ProjectCard key={project.slug} language={language} project={project} />);
+  const cards = list.map(project => <ProjectCard key={project.slug} language={language} project={project} home={home} />);
   if (home) return <Rail title={content.navigation.projects} language={language} path="/projects">{cards}</Rail>;
   return (
     <section className="archive">
@@ -232,12 +235,13 @@ export function ProjectIndex({ language, home }: Locale & { home: boolean }) {
 
 export function Journal({ language, home }: Locale & { home: boolean }) {
   const title = siteContent[language].navigation.journal;
+  const Heading = home ? "h3" : "h2";
   const entries = journalPosts.map(post => {
     const copy = getJournalCopy(post, language);
     return (
       <article className="work" id={post.slug} key={post.slug}>
         <div className="photo"><img src={post.image.src} alt={post.image.alt} loading="lazy" /></div>
-        <div className="work-name"><h3>{copy.title}</h3></div>
+        <div className="work-name"><Heading>{copy.title}</Heading></div>
         <p>{copy.excerpt}</p>
       </article>
     );

@@ -1,13 +1,8 @@
 {
-  "rewrites": [
-    { "source": "/about", "destination": "/" },
-    { "source": "/projects", "destination": "/" },
-    { "source": "/projects/:slug", "destination": "/" },
-    { "source": "/services", "destination": "/" },
-    { "source": "/process", "destination": "/" },
-    { "source": "/journal", "destination": "/" },
-    { "source": "/research", "destination": "/" },
-    { "source": "/contact", "destination": "/" }
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/research", "destination": "/journal", "permanent": true }
   ],
   "headers": [
     {

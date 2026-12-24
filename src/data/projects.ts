@@ -67,7 +67,7 @@ const portfolio: Project[] = [
     scope: "Architecture, interior, and spatial experience design",
     area: "To be confirmed",
     shortDescription:
-      "A completed beachfront restaurant and beach club shaped by shade, wind, white fabric, tropical craft, and the sensory memory of Sichon beach.",
+      "Aramphabot Studio designed Luca Beach Club Sichon, a beachfront restaurant in Nakhon Si Thammarat. A rippling fabric canopy shades the open dining pavilion.",
     concept:
       "A beachside hospitality space where wind, filtered light, fabric movement, timber craft, and ocean atmosphere become the architecture of arrival and lingering.",
     overview:
@@ -159,7 +159,7 @@ const portfolio: Project[] = [
     scope: "Adaptive reuse, architecture, interior, landscape, and brand spatial experience design",
     area: "To be confirmed",
     shortDescription:
-      "A completed cafe in Rayong transformed from an old storage building into a playful yet composed social space shaped by a white exterior, luminous red ceiling, tactile walls, and brand-led moments of gathering.",
+      "Aramphabot Studio converted a storage building in Rayong into Soulciety Coffee, a café with a white exterior and a luminous red ceiling.",
     concept:
       "A cafe as a small social world where a quiet white shell opens into a red, reflective, playful interior that invites people to find their own Soulciety.",
     overview:
@@ -276,7 +276,7 @@ const portfolio: Project[] = [
     scope: "Architecture and interior schematic design proposal",
     area: "Site W12 x L14 m.; living room 7.9 x 3.3 m.; kid home work area 3.3 x 3.8 m.; bathroom 4.0 x 2.8 m.",
     shortDescription:
-      "A contemporary residential concept where stillness becomes the heart of living, shaped by courtyard light, quiet walls, soft materiality, and everyday rituals.",
+      "Suk Sabai Home is a 2025 residential concept by Aramphabot Studio in Bangkok. A central courtyard brings daylight into the living room and children’s study.",
     concept:
       "A home where stillness becomes the heart of living.",
     overview:

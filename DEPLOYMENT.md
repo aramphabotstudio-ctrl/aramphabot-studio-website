@@ -1,137 +1,74 @@
-# Vercel Deployment Guide
+# Aramphabot Studio: publishing and search
 
-This repository currently contains a Vite + React + TypeScript website. It is deployable on Vercel directly from GitHub. If Vercel asks for a framework preset, choose **Vite**.
+## Build locally
 
-## 1. Pre-Deployment Checklist
+Use Node 22.12+ or Node 24 and npm. Run these commands in the repo root:
 
-Run these locally before deploying:
-
-```bash
-npm install
+```sh
+npm ci
 npm run lint
 npm run build
+npm run check:geo
+npm run preview
 ```
 
-Expected build output:
+The Vite build renders the public pages as HTML, then React adds interactivity.
+Preview the built output, not the development server, to inspect search metadata.
+The preview server prints its local URL. English is at `/`, Thai at `/th`.
+Existing `?lang=th` links redirect in JavaScript. Use the new paths when sharing.
 
-```text
-dist/
-```
+## Vercel from GitHub
 
-## 2. Vercel Project Settings
+1. Import `aramphabotstudio-ctrl/aramphabot-studio-website` as **Vite**. Use the
+   repository root, install with `npm ci`, build with `npm run build`, and serve
+   **dist** only. Do not publish the build-time `.prerender` directory.
+2. Connect the verified public domain. Set **VITE_SITE_URL** for Production only
+   to its HTTPS origin, with no path, query or fragment. Without an override,
+   a Vercel production build uses `VERCEL_PROJECT_PRODUCTION_URL` when available.
+   Ensure Vercel system variables are exposed. Check that the selected host
+   is the final one, not an alias that redirects. Rebuild after any domain change.
+3. Review a Preview deployment, then approve production in your release flow.
+   Vercel Previews and unconfigured local builds intentionally use **noindex**,
+   omit absolute metadata and have no sitemap. This is not access control.
+   Do not put private client materials into the repository or public folder.
+4. For local production checks set `VITE_SITE_URL` in `.env.production.local`,
+   rebuild, then run `npm run check:geo -- --production`. Remove the local
+   override when done. Do not commit it.
+5. Keep `cleanUrls` in `vercel.json`. Do not rewrite all paths to the home page.
+   Verify that `/th/services`, `/projects/luca-beach-club-sichon` and
+   `/th/projects/luca-beach-club-sichon` return their own HTML with JavaScript
+   disabled. Nonexistent slugs should return HTTP 404.
 
-In Vercel, import the GitHub repository:
+## After launch
 
-```text
-aramphabotstudio-ctrl/aramphabot-studio-website
-```
+- Check the public HTML for the correct title, description, self-canonical,
+  EN/TH alternate links, JSON-LD and no `noindex` in HTML or HTTP headers.
+  Validate the Organization and project markup at https://validator.schema.org/.
+- Verify `/robots.txt` and `/sitemap.xml` on the final host. Both are generated.
+  Confirm the CDN and firewall allow legitimate search crawlers, including
+  [OAI-SearchBot](https://developers.openai.com/api/docs/bots).
+  Search and model training permissions are separate choices.
+- Verify ownership in [Google Search Console](https://search.google.com/search-console)
+  and [Bing Webmaster Tools](https://www.bing.com/webmasters/). Submit the
+  sitemap and inspect a sample of project URLs in each language.
+- Monthly, compare search queries, clicks and enquiries with the previous
+  period. Review cited URLs and queries in Bing AI Performance where available.
+  Indexing and citations are not guaranteed.
 
-Use these settings:
+## Adding work
 
-```text
-Framework Preset: Vite
-Install Command: npm install
-Build Command: npm run build
-Output Directory: dist
-Development Command: npm run dev
-```
-
-The included `vercel.json` file adds route rewrites so direct URLs such as `/about`, `/projects`, and `/projects/boutique-hotel` load the single-page app correctly.
-
-## 3. Environment Variables
-
-Set this environment variable in Vercel:
-
-```text
-VITE_SITE_URL=https://www.your-production-domain.com
-```
-
-Use the final production domain without a trailing slash. This value is used by runtime SEO metadata for canonical URLs, Open Graph URLs, and structured data.
-
-Also update these static files once the real domain is confirmed:
-
-```text
-index.html
-public/robots.txt
-public/sitemap.xml
-```
-
-Replace `https://aramphabot-studio.local` with the final production domain.
-
-## 4. Deploy From GitHub
-
-1. Open Vercel and choose **Add New Project**.
-2. Import `aramphabotstudio-ctrl/aramphabot-studio-website`.
-3. Confirm the Vite settings above.
-4. Add `VITE_SITE_URL`.
-5. Deploy.
-6. After Vercel provides a preview URL, test the main pages:
-   - `/`
-   - `/about`
-   - `/projects`
-   - `/projects/boutique-hotel`
-   - `/services`
-   - `/process`
-   - `/journal`
-   - `/contact`
-
-## 5. Updating Content After Deployment
-
-Most content is centralized in `src/data`.
-
-Language copy and labels:
-
-```text
-src/data/i18n.ts
-```
-
-English is the default language. Thai content is served with `?lang=th`, and the language switcher updates the URL, page metadata, and structured data at runtime.
-
-Project updates:
-
-```text
-src/data/projects.ts
-```
-
-Use this file to add, edit, or remove projects. Keep `placeholder: true` until project facts, images, year, area, and narrative are owner-approved.
-
-Studio and contact updates:
-
-```text
-src/data/site.ts
-src/data/company.ts
-```
-
-Services, process, and journal updates:
-
-```text
-src/data/services.ts
-src/data/process.ts
-src/data/journal.ts
-```
-
-When changing English project, service, process, or journal content, update the matching Thai translation in `src/data/i18n.ts` so both languages stay aligned.
-
-Images:
-
-```text
-public/images/
-```
-
-After adding or removing public routes or project slugs, update:
-
-```text
-public/sitemap.xml
-```
-
-## 6. Notes Before Public Launch
-
-- Add the verified studio email and phone number in `src/data/site.ts`.
-- Replace placeholder project imagery with owner-approved photographs.
-- Replace placeholder project descriptions with verified copy.
-- Confirm the final production domain in Vercel and SEO files.
-- Submit `https://your-domain.com/sitemap.xml` to Google Search Console.
-
-## 7. Deployment Status
-
-The site can be deployed directly to Vercel from GitHub after the environment variable and production domain updates are completed.
+- Edit project facts, scope, stage, photography credits and paths in
+  `src/data/projects.ts`; add Thai copy in `src/data/i18n.ts`. Use a stable
+  lowercase slug. Keep drafts marked `placeholder: true`. Avoid putting any
+  confidential content into client-side source, even when marked as a draft.
+- The short description appears on the page and in the metadata. State the
+  actual brief, place, design decision and studio role. Keep unbuilt work
+  labelled as a concept. Do not infer a completion year from a design date.
+- Place approved imagery in `public/images/`. Review links from
+  `src/data/serviceQuestions.ts` and keep both language versions aligned.
+  Other sources: `site.ts` for contacts, `services.ts`, `process.ts`,
+  `journal.ts`, and `seo.ts` for main page metadata under `src/data/`.
+- Confirm the studio inbox or Facebook contact workflow before inviting
+  enquiries. The current form prepares a message; it is not a delivery service.
+- Rebuild and run the checks above. Project pages and the production sitemap
+  follow the published project list automatically. No manual XML edits.

@@ -4,6 +4,8 @@ github-upload
 node_modules
 out
 dist
+.prerender
+.env
 .env*.local
 *.log
 *.zip
